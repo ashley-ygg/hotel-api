@@ -16,15 +16,24 @@ class Habitacion extends Model
         'capacidad',
         'precio_noche',
         'piso',
-        'disponible',
     ];
+
+    protected $appends = ['disponible'];
 
     protected function casts(): array
     {
         return [
-            'disponible' => 'boolean',
             'precio_noche' => 'decimal:2',
         ];
+    }
+
+    public function getDisponibleAttribute(): bool
+    {
+        return !$this->reservaciones()
+            ->whereIn('estatus', ['pendiente', 'confirmada'])
+            ->whereDate('fecha_entrada', '<=', today())
+            ->whereDate('fecha_salida', '>', today())
+            ->exists();
     }
 
     public function reservaciones(): HasMany

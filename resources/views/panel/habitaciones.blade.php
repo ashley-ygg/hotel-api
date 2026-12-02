@@ -40,7 +40,6 @@ iniciarCrud({
         { id: 'capacidad', etiqueta: 'Capacidad (personas)', tipo: 'number', min: 1, max: 20 },
         { id: 'precio_noche', etiqueta: 'Precio por noche', tipo: 'number', min: 0, paso: '0.01' },
         { id: 'piso', etiqueta: 'Piso', tipo: 'number', min: 0, max: 100 },
-        { id: 'disponible', etiqueta: 'Disponible', tipo: 'checkbox', inicial: true },
         { id: 'servicios', etiqueta: 'Servicios', tipo: 'checks',
           opcionesApi: { ruta: '/servicios', valor: 'id', texto: (s) => s.nombre },
           leer: (f) => (f.servicios ?? []).map((s) => s.id) },

@@ -20,7 +20,6 @@ class HabitacionController extends Controller
             'capacidad'    => ['required', 'integer', 'min:1', 'max:20'],
             'precio_noche' => ['required', 'numeric', 'min:0'],
             'piso'         => ['required', 'integer', 'min:0', 'max:100'],
-            'disponible'   => ['sometimes', 'boolean'],
             'servicios'    => ['sometimes', 'array'],
             'servicios.*'  => ['integer', 'exists:servicios,id'],
         ];

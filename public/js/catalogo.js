@@ -90,8 +90,8 @@ function verDetalle(id) {
     `;
 
     const boton = document.getElementById('btnReservar');
-    boton.disabled = !h.disponible;
-    boton.textContent = h.disponible ? 'Reservar' : 'No disponible';
+    boton.disabled = false;
+    boton.textContent = 'Reservar';
     boton.onclick = () => abrirReserva(h.id);
 
     abrirModal('modalDetalle');
@@ -178,8 +178,11 @@ formReserva.addEventListener('submit', async (e) => {
         if (r.ok) {
             cerrarModal('modalReserva');
             aviso('¡Reservación creada! Quedó como pendiente.');
+            cargar();
         } else {
-            error.textContent = r.data ? Object.values(r.data).flat().join(' ') : r.message;
+            error.textContent = r.data && typeof r.data === 'object'
+                ? Object.values(r.data).flat().join(' ')
+                : r.message;
         }
     } catch (err) {
         error.textContent = 'No se pudo conectar con el servidor.';
