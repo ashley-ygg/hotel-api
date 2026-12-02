@@ -4,12 +4,16 @@
 
 @section('contenido')
 <section class="hero">
-    <h1>Encuentra tu habitación ideal</h1>
-    <p>Consulta disponibilidad, precios y servicios de cada habitación.</p>
+    <div class="hero-contenido">
+        <p class="hero-etiqueta">Bienvenido a {{ config('app.name') }}</p>
+        <h1>Descansa con el confort que mereces</h1>
+        <p class="hero-texto">Consulta disponibilidad, precios y servicios de cada habitación y reserva en minutos.</p>
+        <a class="btn dorado" href="#habitaciones">Ver habitaciones</a>
+    </div>
 </section>
 
 <div class="contenedor">
-    <div class="filtros">
+    <div class="filtros" id="habitaciones">
         <input type="search" id="buscar" placeholder="Buscar por número o tipo…">
         <select id="filtroTipo">
             <option value="">Todos los tipos</option>
@@ -26,6 +30,7 @@
         <label><input type="checkbox" id="soloLibres"> Solo disponibles</label>
     </div>
 
+    <h2 class="titulo-seccion">Nuestras habitaciones</h2>
     <div class="rejilla" id="rejilla"></div>
 </div>
 

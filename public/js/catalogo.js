@@ -11,7 +11,11 @@ const formReserva = document.getElementById('formReserva');
 const entrada = document.getElementById('entrada');
 const salida = document.getElementById('salida');
 
-const iconos = { Sencilla: '🛏️', Doble: '🛌', Suite: '👑' };
+const fotos = { Sencilla: '/img/sencilla.jpg', Doble: '/img/doble.jpg', Suite: '/img/suite.jpg' };
+
+function fotoDe(tipo) {
+    return fotos[tipo] ?? fotos.Sencilla;
+}
 
 async function cargar() {
     rejilla.innerHTML = '<p class="vacio">Cargando habitaciones…</p>';
@@ -35,8 +39,11 @@ function filtradas() {
     );
 }
 
-function chips(servicios) {
-    return (servicios ?? []).map((s) => `<span class="chip">${esc(s.nombre)}</span>`).join('');
+function chips(servicios, max = 99) {
+    const lista = servicios ?? [];
+    const visibles = lista.slice(0, max).map((s) => `<span class="chip">${esc(s.nombre)}</span>`).join('');
+    const resto = lista.length - max;
+    return visibles + (resto > 0 ? `<span class="chip mas">+${resto} más</span>` : '');
 }
 
 function pintar() {
@@ -47,17 +54,18 @@ function pintar() {
         return;
     }
 
-    rejilla.innerHTML = lista.map((h) => `
-        <article class="tarjeta">
+    rejilla.innerHTML = lista.map((h, i) => `
+        <article class="tarjeta" style="animation-delay: ${i * 60}ms">
             <div class="foto">
-                ${iconos[h.tipo] ?? '🛏️'}
+                <div class="img" style="background-image: url('${fotoDe(h.tipo)}')"></div>
                 <span class="insignia ${h.disponible ? 'libre' : 'ocupada'}">${h.disponible ? 'Disponible' : 'Ocupada'}</span>
+                <span class="precio-flotante">${dinero(h.precio_noche)} <small>/ noche</small></span>
             </div>
             <div class="cuerpo">
+                <p class="etiqueta">${esc(h.tipo)}</p>
                 <h3>Habitación ${esc(h.numero)}</h3>
-                <p class="meta">${esc(h.tipo)} · Piso ${h.piso} · ${h.capacidad} ${h.capacidad === 1 ? 'persona' : 'personas'}</p>
-                <p class="precio">${dinero(h.precio_noche)} <small>/ noche</small></p>
-                <div class="chips">${chips(h.servicios)}</div>
+                <p class="meta">Piso ${h.piso} · hasta ${h.capacidad} ${h.capacidad === 1 ? 'persona' : 'personas'}</p>
+                <div class="chips">${chips(h.servicios, 4)}</div>
                 <button class="btn" onclick="verDetalle(${h.id})">Ver detalles</button>
             </div>
         </article>
@@ -69,6 +77,7 @@ function verDetalle(id) {
     if (!h) return;
 
     document.getElementById('detalleContenido').innerHTML = `
+        <div class="modal-foto" style="background-image: url('${fotoDe(h.tipo)}')"></div>
         <h2>Habitación ${esc(h.numero)}</h2>
         <div class="datos">
             <div class="dato"><span>Tipo</span>${esc(h.tipo)}</div>
@@ -99,11 +108,13 @@ function abrirReserva(id) {
     if (!habitacionActual) return;
 
     formReserva.reset();
+
     const u = usuarioActual();
     if (u) {
         document.getElementById('nombre').value = u.nombre;
         document.getElementById('correo').value = u.correo;
     }
+
     document.getElementById('reservaTitulo').textContent = `Reservar habitación ${habitacionActual.numero}`;
     document.getElementById('errorReserva').textContent = '';
     document.getElementById('resumen').textContent = '';
